@@ -1,0 +1,27 @@
+#CUSTOMERS 
+CREATE TABLE Customers (
+customer_id INT PRIMARY KEY,
+name VARCHAR(50),
+phone VARCHAR(15),
+email VARCHAR(50)
+);
+#RESERVATIONTABLE
+CREATE TABLE Reservations (
+reservation_id INT PRIMARY KEY,
+customer_id INT,
+room_id INT,
+check_in DATE,
+check_out DATE,
+FOREIGN KEY (customer_id) REFERENCES Customers(customer_id),
+FOREIGN KEY (room_id) REFERENCES Rooms(room_id)
+);
+
+#PAYMENTS
+
+CREATE TABLE Payments (
+payment_id INT PRIMARY KEY,
+reservation_id INT,
+amount FLOAT CHECK (amount > 0),
+payment_date DATE,
+FOREIGN KEY (reservation_id) REFERENCES Reservations(reservation_id)
+);
